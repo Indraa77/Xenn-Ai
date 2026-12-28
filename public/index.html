@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d14"><title>Xenn AI — Your space to think</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">✳</div><span>Xenn<span class="brand-ai">AI</span></span></div>
+    <button class="new-chat" id="newChat"><span>＋</span> New conversation</button>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="nav">
+      <button class="nav-item active" data-mode="general"><span>◈</span> AI Assistant</button>
+      <button class="nav-item" data-mode="study"><span>⌘</span> Study room</button>
+      <button class="nav-item" data-mode="writing"><span>✎</span> Writing studio</button>
+      <button class="nav-item" data-mode="coding"><span>⌁</span> Code lab</button>
+      <button class="nav-item" data-mode="creative"><span>✧</span> Creative space</button>
+    </nav>
+    <div class="side-label history-label">RECENT</div>
+    <div class="history" id="history"></div>
+    <div class="sidebar-bottom">
+      <div class="profile"><div class="avatar">X</div><div><b>Your workspace</b><small>Personal plan</small></div><button class="icon-btn" id="clearHistory" title="Hapus riwayat">⋯</button></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn mobile-menu" id="menuBtn">☰</button>
+      <div class="top-context"><span class="status-dot"></span><span id="modeLabel">AI Assistant</span><span class="slash">/</span><span class="muted">Xenn AI</span></div>
+      <div class="top-actions"><span class="model-pill">✦ <span id="modelName">AI model</span></span><button class="icon-btn theme-toggle" id="themeToggle" title="Ganti tema">☼</button></div>
+    </header>
+    <section class="conversation" id="conversation">
+      <div class="welcome" id="welcome">
+        <div class="welcome-orb"><div class="orb-core">✳</div><i></i><i></i><i></i></div>
+        <div class="eyebrow"><span></span> YOUR PERSONAL AI SPACE</div>
+        <h1>Think bigger.<br><em>Go further.</em></h1>
+        <p>Halo, aku Xenn. Ada ide, pertanyaan, atau sesuatu yang ingin kamu wujudkan hari ini?</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Bantu aku membuat rencana belajar yang realistis untuk 7 hari."><span class="suggestion-icon violet">✧</span><b>Buat rencana belajar</b><small>Susun langkah yang terarah</small><span class="arrow">↗</span></button>
+          <button class="suggestion" data-prompt="Beri aku 5 ide project digital yang unik dan bisa dikembangkan."><span class="suggestion-icon blue">⌘</span><b>Temukan ide project</b><small>Mulai sesuatu yang baru</small><span class="arrow">↗</span></button>
+          <button class="suggestion" data-prompt="Tolong tuliskan caption media sosial yang menarik tentang produktivitas."><span class="suggestion-icon peach">✎</span><b>Tulis sesuatu</b><small>Ubah ide jadi kata-kata</small><span class="arrow">↗</span></button>
+          <button class="suggestion" data-prompt="Jelaskan konsep JavaScript async/await dengan contoh sederhana."><span class="suggestion-icon green">⌁</span><b>Pahami coding</b><small>Belajar dengan contoh</small><span class="arrow">↗</span></button>
+        </div>
+      </div>
+      <div class="messages" id="messages"></div>
+    </section>
+    <footer class="composer-wrap">
+      <form class="composer" id="chatForm">
+        <textarea id="prompt" rows="1" placeholder="Tanyakan apa saja kepada Xenn..." aria-label="Pesan untuk Xenn AI"></textarea>
+        <div class="composer-tools"><div class="composer-hint"><span>↵</span> untuk mengirim <span class="hint-sep">·</span> Shift + ↵ baris baru</div><div class="composer-right"><span class="mode-chip" id="modeChip">General</span><button class="send-btn" id="sendBtn" type="submit" aria-label="Kirim pesan">↑</button></div></div>
+      </form>
+      <div class="disclaimer">Xenn AI dapat membuat kesalahan. Periksa kembali informasi penting.</div>
+    </footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body></html><!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d14"><title>Xenn AI — Your space to think</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">✳</div><span>Xenn<span class="brand-ai">AI</span></span></div>
+    <button class="new-chat" id="newChat"><span>＋</span> New conversation</button>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="nav">
+      <button class="nav-item active" data-mode="general"><span>◈</span> AI Assistant</button>
+      <button class="nav-item" data-mode="study"><span>⌘</span> Study room</button>
+      <button class="nav-item" data-mode="writing"><span>✎</span> Writing studio</button>
+      <button class="nav-item" data-mode="coding"><span>⌁</span> Code lab</button>
+      <button class="nav-item" data-mode="creative"><span>✧</span> Creative space</button>
+    </nav>
+    <div class="side-label history-label">RECENT</div>
+    <div class="history" id="history"></div>
+    <div class="sidebar-bottom">
+      <div class="profile"><div class="avatar">X</div><div><b>Your workspace</b><small>Personal plan</small></div><button class="icon-btn" id="clearHistory" title="Hapus riwayat">⋯</button></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn mobile-menu" id="menuBtn">☰</button>
+      <div class="top-context"><span class="status-dot"></span><span id="modeLabel">AI Assistant</span><span class="slash">/</span><span class="muted">Xenn AI</span></div>
+      <div class="top-actions"><span class="model-pill">✦ <span id="modelName">AI model</span></span><button class="icon-btn theme-toggle" id="themeToggle" title="Ganti tema">☼</button></div>
+    </header>
+    <section class="conversation" id="conversation">
+      <div class="welcome" id="welcome">
+        <div class="welcome-orb"><div class="orb-core">✳</div><i></i><i></i><i></i></div>
+        <div class="eyebrow"><span></span> YOUR PERSONAL AI SPACE</div>
+        <h1>Think bigger.<br><em>Go further.</em></h1>
+        <p>Halo, aku Xenn. Ada ide, pertanyaan, atau sesuatu yang ingin kamu wujudkan hari ini?</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Bantu aku membuat rencana belajar yang realistis untuk 7 hari."><span class="suggestion-icon violet">✧</span><b>Buat rencana belajar</b><small>Susun langkah yang terarah</small><span class="arrow">↗</span></button>
+          <button class="suggestion" data-prompt="Beri aku 5 ide project digital yang unik dan bisa dikembangkan."><span class="suggestion-icon blue">⌘</span><b>Temukan ide project</b><small>Mulai sesuatu yang baru</small><span class="arrow">↗</span></button>
+          <button class="suggestion" data-prompt="Tolong tuliskan caption media sosial yang menarik tentang produktivitas."><span class="suggestion-icon peach">✎</span><b>Tulis sesuatu</b><small>Ubah ide jadi kata-kata</small><span class="arrow">↗</span></button>
+          <button class="suggestion" data-prompt="Jelaskan konsep JavaScript async/await dengan contoh sederhana."><span class="suggestion-icon green">⌁</span><b>Pahami coding</b><small>Belajar dengan contoh</small><span class="arrow">↗</span></button>
+        </div>
+      </div>
+      <div class="messages" id="messages"></div>
+    </section>
+    <footer class="composer-wrap">
+      <form class="composer" id="chatForm">
+        <textarea id="prompt" rows="1" placeholder="Tanyakan apa saja kepada Xenn..." aria-label="Pesan untuk Xenn AI"></textarea>
+        <div class="composer-tools"><div class="composer-hint"><span>↵</span> untuk mengirim <span class="hint-sep">·</span> Shift + ↵ baris baru</div><div class="composer-right"><span class="mode-chip" id="modeChip">General</span><button class="send-btn" id="sendBtn" type="submit" aria-label="Kirim pesan">↑</button></div></div>
+      </form>
+      <div class="disclaimer">Xenn AI dapat membuat kesalahan. Periksa kembali informasi penting.</div>
+    </footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body></html>
