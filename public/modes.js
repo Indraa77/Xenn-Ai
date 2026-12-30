@@ -28,7 +28,29 @@ setMode=function(mode){
  });
  if(location.hash!=="#"+mode)history.replaceState(null,"","#"+mode);
 };
-function goMode(mode){if(mode!==state.mode){newChat();setMode(mode)}$("#sidebar").classList.remove("open")}
-document.querySelectorAll(".nav-item").forEach(b=>b.onclick=()=>{if(b.dataset.mode!==state.mode)history.pushState(null,"","#"+b.dataset.mode);goMode(b.dataset.mode)});
+// Animasi ganti mode: gelombang warna dari titik yang diketuk
+const COLORS={general:"#7c5ce7",study:"#1f9d74",writing:"#b8733a",coding:"#1d7a2e",creative:"#d9418f"};
+let wave=null,target=null;
+function goMode(mode,x=40,y=40){
+ $("#sidebar").classList.remove("open");
+ if(!PAGES[mode])mode="general";
+ if(mode===(target??state.mode))return;
+ const swap=()=>{target=null;newChat();setMode(mode)};
+ if(wave)wave.remove();
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return swap();
+ target=mode;
+ const el=wave=document.createElement("div");
+ el.style.cssText=`position:fixed;inset:0;z-index:50;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;background:${COLORS[mode]}`;
+ el.innerHTML=`<div style="font-size:64px">${PAGES[mode].icon}&#xFE0E;</div><div style="font:800 22px Manrope,sans-serif">${modeNames[mode]}</div>`;
+ document.body.append(el);
+ [...el.children].forEach((c,i)=>c.animate([{opacity:0,transform:"translateY(24px) scale(.6)"},{opacity:1,transform:"none"}],{duration:350,delay:180+i*80,fill:"both",easing:"cubic-bezier(.2,1.5,.4,1)"}));
+ el.animate([{clipPath:`circle(0 at ${x}px ${y}px)`},{clipPath:`circle(150% at ${x}px ${y}px)`}],{duration:420,easing:"ease-in-out",fill:"both"}).onfinish=()=>setTimeout(()=>{
+  if(wave!==el)return;
+  swap();
+  [...$("#welcome").children].forEach((c,i)=>c.animate([{opacity:0,translate:"0 22px"},{opacity:1,translate:"0 0"}],{duration:450,delay:100+i*80,fill:"backwards",easing:"ease-out"}));
+  el.animate([{opacity:1},{opacity:0}],{duration:350,fill:"both"}).onfinish=()=>{el.remove();if(wave===el)wave=null};
+ },300);
+}
+document.querySelectorAll(".nav-item").forEach(b=>b.onclick=e=>{const m=b.dataset.mode;if(m!==state.mode)history.pushState(null,"","#"+m);goMode(m,e.clientX||40,e.clientY||40)});
 addEventListener("popstate",()=>goMode(location.hash.slice(1)||"general"));
 setMode(location.hash.slice(1));
