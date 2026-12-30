@@ -1,10 +1,13 @@
-
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({
       error: "Method not allowed"
     });
   }
+
+  // Hentikan permintaan ke Groq kalau pengguna menekan Stop
+  const upstream = new AbortController();
+  res.on("close", () => upstream.abort());
 
   try {
     const apiKey = process.env.GROQ_API_KEY;
@@ -44,12 +47,14 @@ export default async function handler(req, res) {
       "https://api.groq.com/openai/v1/chat/completions",
       {
         method: "POST",
+        signal: upstream.signal,
         headers: {
           Authorization: `Bearer ${apiKey}`,
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
           model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
+          stream: true,
           messages: [
             {
               role: "system",
@@ -62,9 +67,8 @@ export default async function handler(req, res) {
       }
     );
 
-    const data = await response.json();
-
     if (!response.ok) {
+      const data = await response.json().catch(() => null);
       console.error("Groq error:", data);
 
       return res.status(response.status).json({
@@ -72,17 +76,40 @@ export default async function handler(req, res) {
       });
     }
 
-    const answer =
-      data.choices?.[0]?.message?.content ||
-      "Maaf, belum ada jawaban.";
-
-    return res.status(200).json({
-      answer,
-      model: data.model
+    res.writeHead(200, {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "no-cache, no-transform",
+      "X-Accel-Buffering": "no"
     });
 
+    // Ubah SSE dari Groq menjadi teks biasa
+    const decoder = new TextDecoder();
+    let buffer = "";
+
+    for await (const chunk of response.body) {
+      buffer += decoder.decode(chunk, { stream: true });
+      const lines = buffer.split("\n");
+      buffer = lines.pop();
+
+      for (const line of lines) {
+        if (!line.startsWith("data:")) continue;
+        const payload = line.slice(5).trim();
+        if (payload === "[DONE]") continue;
+        const data = JSON.parse(payload);
+        if (data.error) throw new Error(data.error.message);
+        const text = data.choices?.[0]?.delta?.content;
+        if (text) res.write(text);
+      }
+    }
+
+    return res.end();
+
   } catch (error) {
+    if (upstream.signal.aborted) return;
     console.error("Chat error:", error);
+
+    // Sudah mulai streaming: putuskan supaya browser tahu gagal
+    if (res.headersSent) return res.destroy();
 
     return res.status(500).json({
       error: "Terjadi kesalahan pada server."
