@@ -29,3 +29,14 @@ $("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");
 $("#clearHistory").onclick=()=>{if(confirm("Hapus semua riwayat percakapan di perangkat ini?")){state.chats=[];save();renderHistory();toast("Riwayat dihapus")}};
 renderHistory();
 fetch("/api/status").then(r=>r.json()).then(d=>{$("#modelName").textContent=d.configured?d.model:"API belum diatur"}).catch(()=>{$("#modelName").textContent="Offline"});
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("/service-worker.js")
+      .then(() => console.log("XennAI PWA aktif"))
+      .catch((error) =>
+        console.error("PWA gagal aktif:", error)
+      );
+  });
+}
