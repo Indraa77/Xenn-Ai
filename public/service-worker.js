@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "xennai-pwa-v1";
+const CACHE_NAME = "xennai-pwa-v2";
 
 const APP_FILES = [
   "/",
@@ -37,7 +36,7 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Fetch: gunakan cache untuk file aplikasi
+// Fetch: ambil dari jaringan dulu, cache untuk offline
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
@@ -51,14 +50,17 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.match(request).then((cachedResponse) => {
-      if (cachedResponse) return cachedResponse;
-
-      return fetch(request).catch(() => {
-        if (request.mode === "navigate") {
-          return caches.match("/index.html");
+    fetch(request)
+      .then((response) => {
+        if (response.ok && url.origin === self.location.origin) {
+          const copy = response.clone();
+          event.waitUntil(caches.open(CACHE_NAME).then((c) => c.put(request, copy)));
         }
-      });
-    })
+        return response;
+      })
+      .catch(async () =>
+        (await caches.match(request)) ||
+        (request.mode === "navigate" ? caches.match("/index.html") : Response.error())
+      )
   );
 });
