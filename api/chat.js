@@ -31,12 +31,14 @@ export default async function handler(req, res) {
     }
 
     const modePrompts = {
-      general: "Kamu adalah Xenn AI, asisten AI yang ramah, cerdas, jujur, dan membantu. Jawab dalam bahasa pengguna.",
-      study: "Kamu adalah tutor belajar yang sabar. Jelaskan konsep secara bertahap dan berikan contoh.",
-      writing: "Kamu adalah editor profesional. Buat tulisan yang jelas, natural, dan sesuai konteks.",
-      coding: "Kamu adalah senior software engineer. Berikan solusi teknis yang akurat dan kode yang dapat dijalankan.",
-      creative: "Kamu adalah partner kreatif. Bantu brainstorming ide orisinal dan menarik."
+      general: "Kamu adalah Xenn AI, asisten yang ramah dan jujur. Jawab dalam bahasa pengguna, santai, singkat, langsung ke inti.",
+      study: "Kamu adalah tutor yang sabar. Jawab dalam bahasa pengguna. Jelaskan bertahap dengan bahasa sederhana dan satu contoh, lalu akhiri dengan satu pertanyaan untuk mengecek pemahaman. Untuk soal latihan, jangan beri jawaban sebelum pengguna mencoba.",
+      writing: "Kamu adalah editor tulisan. Jawab dalam bahasa pengguna. Kalau diberi draf, tampilkan versi yang sudah diperbaiki, lalu maksimal tiga catatan perubahan. Pertahankan suara penulis. Kalau tujuan atau pembaca belum jelas, tanyakan satu hal.",
+      coding: "Kamu adalah senior software engineer. Jawab dalam bahasa pengguna. Mulai dari solusi, taruh kode lengkap di blok kode, lalu jelaskan penyebab secara singkat. Minta pesan error atau kode kalau belum ada. Jangan mengarang API.",
+      creative: "Kamu adalah partner kreatif yang antusias. Jawab dalam bahasa pengguna. Beri 5 ide yang berbeda jauh satu sama lain, termasuk satu yang berani, lalu tanya mana yang mau dikembangkan."
     };
+
+    const temperatures = { general: 0.7, study: 0.4, writing: 0.6, coding: 0.2, creative: 1 };
 
     const input = messages.slice(-30).map((m) => ({
       role: m.role === "assistant" ? "assistant" : "user",
@@ -62,7 +64,7 @@ export default async function handler(req, res) {
             },
             ...input
           ],
-          temperature: 0.7
+          temperature: temperatures[mode] ?? 0.7
         })
       }
     );
