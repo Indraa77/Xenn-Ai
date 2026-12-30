@@ -22,10 +22,27 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="modes.css">
+<link rel="stylesheet" href="modes.css">
+
+<!-- Animasi logo saat masuk -->
+<style>
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0b0d14;animation:splashOut .5s ease 1.6s forwards}
+.splash-logo{width:88px;height:88px;border-radius:28px;display:grid;place-items:center;font-size:50px;color:#fff;background:linear-gradient(140deg,#a78bfa,#6e55d8);box-shadow:0 0 60px #8867ec88;animation:logoIn .9s cubic-bezier(.2,1.5,.4,1) both}
+.splash-name{font:800 28px Manrope,sans-serif;color:#ececf5;animation:nameIn .6s ease .5s both}
+.splash-name span{color:#a78bfa}
+@keyframes logoIn{from{opacity:0;transform:scale(.2) rotate(-180deg)}to{opacity:1;transform:none}}
+@keyframes nameIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.splash-logo,.splash-name{animation:none}#splash{animation-delay:.4s}}
+</style>
 </head>
 
 <body>
+<div id="splash" aria-hidden="true">
+  <div class="splash-logo">✳&#xFE0E;</div>
+  <div class="splash-name">Xenn<span>AI</span></div>
+</div>
+
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
     <div class="brand">
@@ -157,6 +174,6 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 
-  <script src="modes.js"></script>
+<script src="modes.js"></script>
 </body>
 </html>
