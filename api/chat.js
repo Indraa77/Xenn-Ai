@@ -40,6 +40,27 @@ export default async function handler(req, res) {
 
     const temperatures = { general: 0.7, study: 0.4, writing: 0.6, coding: 0.2, creative: 1 };
 
+    // Pengaturan dari pengguna
+    const s = req.body?.settings ?? {};
+    const clean = (v, max) => String(v ?? "").slice(0, max).trim();
+    const tones = {
+      santai: "Gaya bicara santai seperti teman.",
+      formal: "Gunakan bahasa formal dan sopan.",
+      lucu: "Selipkan humor ringan jika pantas.",
+      tegas: "Bicara jujur dan blak-blakan, tetap sopan.",
+      semangat: "Beri semangat dengan tulus."
+    };
+    const extra = [
+      clean(s.name, 40) && `Nama panggilan pengguna: ${clean(s.name, 40)}.`,
+      clean(s.about, 500) && `Tentang pengguna: ${clean(s.about, 500)}`,
+      tones[s.tone],
+      s.length === "short" && "Jawab sesingkat mungkin.",
+      s.length === "long" && "Jawab dengan detail.",
+      s.lang === "id" && "Selalu jawab dalam bahasa Indonesia.",
+      s.lang === "en" && "Always answer in English.",
+      clean(s.custom, 1000) && `Instruksi dari pengguna: ${clean(s.custom, 1000)}`
+    ].filter(Boolean).join("\n");
+
     const input = messages.slice(-30).map((m) => ({
       role: m.role === "assistant" ? "assistant" : "user",
       content: String(m.content ?? "").slice(0, 16000)
@@ -60,7 +81,7 @@ export default async function handler(req, res) {
           messages: [
             {
               role: "system",
-              content: modePrompts[mode] || modePrompts.general
+              content: [modePrompts[mode] || modePrompts.general, extra].filter(Boolean).join("\n\n")
             },
             ...input
           ],
