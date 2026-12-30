@@ -1,0 +1,37 @@
+body[data-mode]{--m:#a78bfa}
+body[data-mode=study]{--m:#34b98a}
+body[data-mode=writing]{--m:#d08a4e}
+body[data-mode=coding]{--m:#3fbf4f}
+body[data-mode=creative]{--m:#ee5fa7}
+body[data-mode] .main{background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--m) 18%,transparent),transparent 55%),var(--bg)}
+body[data-mode] :is(.orb-core,.send-btn){background:var(--m)}
+body[data-mode] :is(.eyebrow,.mode-chip){color:var(--m)}
+body[data-mode] .eyebrow span{background:var(--m)}
+body[data-mode] .welcome h1 em{background:none;color:var(--m)}
+body[data-mode] :is(.composer,.suggestion){border-color:color-mix(in srgb,var(--m) 35%,transparent)}
+body[data-mode] .suggestion-icon{background:color-mix(in srgb,var(--m) 22%,transparent);color:var(--m)}
+
+/* Study: daftar langkah */
+body[data-mode=study] .suggestions{grid-template-columns:1fr;max-width:440px}
+body[data-mode=study] .suggestion{border-left:4px solid var(--m)}
+body[data-mode=study] .welcome-orb i{display:none}
+
+/* Writing: kertas dan serif */
+body[data-mode=writing] :is(.welcome h1,.welcome>p,.bubble,textarea){font-family:Georgia,serif}
+body[data-mode=writing] :is(.welcome h1,.welcome>p,.eyebrow){text-align:left;margin-left:0}
+body[data-mode=writing] .welcome-orb{display:none}
+body[data-mode=writing] .suggestions{grid-template-columns:1fr;gap:0}
+body[data-mode=writing] .suggestion{background:transparent;border-width:0 0 1px;border-radius:0}
+body[data-mode=writing] .assistant .bubble{font-size:14px}
+
+/* Coding: terminal */
+body[data-mode=coding] .main{background:repeating-linear-gradient(0deg,transparent 0 27px,color-mix(in srgb,var(--m) 8%,transparent) 27px 28px),var(--bg)}
+body[data-mode=coding] :is(.welcome,textarea,.suggestion,.top-context){font-family:ui-monospace,monospace}
+body[data-mode=coding] :is(.suggestion,.composer,.orb-core,.send-btn){border-radius:3px}
+body[data-mode=coding] .welcome h1{letter-spacing:-1px;font-family:ui-monospace,monospace;font-size:30px}
+body[data-mode=coding] .welcome-orb i{display:none}
+
+/* Creative: kartu tempel */
+body[data-mode=creative] .suggestion{border-radius:22px;background:color-mix(in srgb,var(--m) 12%,var(--panel));transform:rotate(-2deg)}
+body[data-mode=creative] .suggestion:nth-child(even){transform:rotate(2deg)}
+body[data-mode=creative] .composer{border-radius:28px}
