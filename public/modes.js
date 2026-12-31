@@ -43,11 +43,15 @@ function goMode(mode,x=40,y=40){
  el.style.cssText=`position:fixed;inset:0;z-index:50;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;background:${COLORS[mode]}`;
  el.innerHTML=`<div style="font-size:64px;line-height:1">${PAGES[mode].icon}&#xFE0E;</div><div style="font:800 22px system-ui,sans-serif">${modeNames[mode]}</div>`;
  document.body.append(el);
+  el.animate([{clipPath:`circle(0 at ${x}px ${y}px)`},{clipPath:`circle(150% at ${x}px ${y}px)`}],{duration:420,easing:"ease-in-out",fill:"both"}).onfinish=()=>{
+  burst(el,mode,swap);
+ };
+}
+function burst(el,mode,swap){
  const [logo,label]=el.children;
- el.animate([{clipPath:`circle(0 at ${x}px ${y}px)`},{clipPath:`circle(150% at ${x}px ${y}px)`}],{duration:420,easing:"ease-in-out",fill:"both"}).onfinish=()=>{
   // logo muter
   logo.animate([{transform:"rotate(0) scale(1)"},{transform:"rotate(720deg) scale(1.3)"}],{duration:750,easing:"cubic-bezier(.5,0,.3,1)",fill:"forwards"}).onfinish=()=>{
-   if(wave!==el)return;
+   if(el!==wave)return;
    swap();
    const from=logo.getBoundingClientRect();
    logo.style.visibility="hidden";label.style.visibility="hidden";
@@ -63,8 +67,17 @@ function goMode(mode,x=40,y=40){
     t.animate([{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0)"}],{duration:350,delay:420+i*50,fill:"backwards"});
    });
   };
- };
 }
 document.querySelectorAll(".nav-item").forEach(b=>b.onclick=e=>{const m=b.dataset.mode;if(m!==state.mode)history.pushState(null,"","#"+m);goMode(m,e.clientX||40,e.clientY||40)});
 addEventListener("popstate",()=>goMode(location.hash.slice(1)||"general"));
 setMode(location.hash.slice(1));
+
+// Animasi pembuka tiap aplikasi dibuka
+(()=>{
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const mode=state.mode,el=wave=document.createElement("div");
+ el.style.cssText="position:fixed;inset:0;z-index:50;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;background:#000";
+ el.innerHTML=`<div style="font-size:64px;line-height:1">${PAGES[mode].icon}&#xFE0E;</div><div style="font:800 22px system-ui,sans-serif">Xenn AI</div>`;
+ document.body.append(el);
+ burst(el,mode,()=>{});
+})();
