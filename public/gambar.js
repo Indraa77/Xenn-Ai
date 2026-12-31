@@ -1,4 +1,4 @@
-// Perintah /gambar. Gambar cuma disimpan di memori, tidak di localStorage.
+// Perintah gambar. Gambar cuma disimpan di memori, tidak di localStorage.
 (()=>{
 const images=new Map();
 const baseReply=reply, baseRender=renderMessages;
@@ -13,7 +13,7 @@ renderMessages=function(){
 };
 reply=async function(old){
   const chat=state.messages,id=state.activeId,last=chat.at(-1)?.content||"";
-  const match=last.match(/^\/gambar(?:\s+([\s\S]*))?$/i);
+  const match=last.match(/^\/gambar(?:\s+([\s\S]*))?$/i)||(state.mode!=="coding"&&last.match(/^(?:(?:tolong|coba)\s+)?(?:(?:buat(?:in|kan)?|bikin(?:in)?)\s+(?:(?:gue|gw|aku)\s+)?gambar|gambar(?:in|kan))\s+([\s\S]+)/i));
   if(!match)return baseReply(old);
   const ctrl=controller=new AbortController();setBusy(true);
   const bubble=addMessage("assistant","Lagi digambar, tunggu bentar...");
