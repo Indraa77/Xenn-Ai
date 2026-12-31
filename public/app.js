@@ -55,3 +55,19 @@ if ("serviceWorker" in navigator) {
 }
 
 messagesEl.addEventListener("click",e=>{const b=e.target.closest(".copy-code");if(b)copyText(b.parentElement.querySelector("code").textContent)});
+// Geser ke kiri buat nutup menu
+(()=>{
+  const side=$("#sidebar");
+  let x=null,y=0;
+  document.addEventListener("touchstart",e=>{
+    x=side.classList.contains("open")?e.touches[0].clientX:null;
+    y=e.touches[0].clientY;
+  },{passive:true});
+  document.addEventListener("touchend",e=>{
+    if(x===null)return;
+    const dx=e.changedTouches[0].clientX-x;
+    const dy=e.changedTouches[0].clientY-y;
+    if(dx<-60&&Math.abs(dx)>Math.abs(dy))side.classList.remove("open");
+    x=null;
+  },{passive:true});
+})();
