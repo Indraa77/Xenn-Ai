@@ -6,7 +6,7 @@ const modeChips={general:"General",study:"Study",writing:"Writing",coding:"Codin
 let toastTimer;
 function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
 function save(){localStorage.setItem("xenn-chats",JSON.stringify(state.chats.slice(0,30)))}
-function newChat(){stop();state.messages=[];state.activeId=null;messagesEl.innerHTML="";welcome.hidden=false;renderHistory();promptEl.focus()}
+function newChat(){stop();$("#sidebar").classList.remove("open");state.messages=[];state.activeId=null;messagesEl.innerHTML="";welcome.hidden=false;renderHistory();promptEl.focus()}
 function renderHistory(){historyEl.innerHTML="";state.chats.slice(0,12).forEach(c=>{const b=document.createElement("button");b.className="history-item";b.textContent=c.title||"New conversation";b.onclick=()=>loadChat(c.id);historyEl.append(b)})}
 function loadChat(id){const c=state.chats.find(x=>x.id===id);if(!c)return;stop();state.activeId=id;state.messages=c.messages;state.mode=c.mode||"general";setMode(state.mode);renderMessages();welcome.hidden=true;$("#sidebar").classList.remove("open")}
 function setMode(mode){state.mode=mode;$("#modeLabel").textContent=modeNames[mode]||modeNames.general;$("#modeChip").textContent=modeChips[mode]||"General";document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode))}
