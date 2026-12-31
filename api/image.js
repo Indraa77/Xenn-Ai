@@ -3,29 +3,27 @@ export const config = { maxDuration: 60 };
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) return res.status(503).json({ error: "OPENAI_API_KEY belum dipasang di Vercel." });
+  const token = process.env.CF_API_TOKEN;
+  const account = process.env.CF_ACCOUNT_ID;
+  if (!token || !account) return res.status(503).json({ error: "CF_API_TOKEN atau CF_ACCOUNT_ID belum dipasang di Vercel." });
 
   const prompt = String(req.body?.prompt ?? "").trim().slice(0, 2000);
   if (!prompt) return res.status(400).json({ error: "Tulis dulu mau gambar apa." });
 
   try {
-    const r = await fetch("https://api.openai.com/v1/images/generations", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: process.env.OPENAI_IMAGE_MODEL || "gpt-image-2.6-flare",
-        prompt,
-        size: "1024x1024",
-        output_format: "jpeg",
-        output_compression: 85
-      })
-    });
+    const r = await fetch(
+      `https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/@cf/black-forest-labs/flux-1-schnell`,
+      {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt, steps: 4 })
+      }
+    );
     const data = await r.json().catch(() => null);
-    const image = data?.data?.[0]?.b64_json;
+    const image = data?.result?.image;
     if (!r.ok || !image) {
-      console.error("OpenAI error:", data);
-      return res.status(r.ok ? 502 : r.status).json({ error: data?.error?.message || "Gagal bikin gambar." });
+      console.error("Cloudflare error:", data);
+      return res.status(r.ok ? 502 : r.status).json({ error: data?.errors?.[0]?.message || "Gagal bikin gambar." });
     }
     return res.status(200).json({ image });
   } catch (error) {
