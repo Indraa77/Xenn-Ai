@@ -1,0 +1,32 @@
+:root,body{--bg:#161616!important;--panel:#1e1e1e!important;--panel2:#272727!important;--line:#303030!important;--text:#ededed!important;--muted:#999!important;--accent:#6ea8fe!important}
+:root.light,:root.light body{--bg:#fff!important;--panel:#f7f7f7!important;--panel2:#eee!important;--line:#e3e3e3!important;--text:#1a1a1a!important;--muted:#6b6b6b!important;--accent:#1d5fd1!important}
+body,body *:not(code):not(pre){font-family:system-ui,sans-serif!important;letter-spacing:0!important;text-shadow:none!important;box-shadow:none!important}
+body{color:var(--text)}
+.main,.sidebar,.topbar{background:var(--bg)!important}
+
+/* buang hiasan */
+.welcome-orb,.eyebrow,.message-avatar,.model-pill,.status-dot,.suggestion-icon,.suggestion .arrow,.composer-hint,.mode-chip,.brand-mark{display:none!important}
+.main::before,.main::after,.welcome::before,.welcome::after{display:none!important}
+
+/* sambutan */
+.welcome h1{text-align:left!important;font-size:28px!important;font-weight:600!important;line-height:1.3!important}
+.welcome h1 em{font-style:normal!important;background:none!important;color:inherit!important}
+.welcome>p{text-align:left!important;margin:0 0 24px!important;font-size:14px!important;color:var(--muted)!important}
+.suggestions{grid-template-columns:1fr!important;gap:0!important}
+.suggestion{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:14px 0!important;min-height:0!important;transform:none!important;color:var(--text)!important}
+.suggestion b{font-size:14px!important}
+.suggestion small{font-size:12px!important;color:var(--muted)!important}
+
+/* chat */
+.user .bubble{background:var(--panel2)!important;border:0!important;color:var(--text)!important}
+.bubble{color:var(--text)!important;max-width:100%!important}
+.composer{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:14px!important}
+.composer:focus-within{border-color:var(--accent)!important}
+.composer-tools{justify-content:flex-end!important}
+.send-btn{background:var(--accent)!important;color:var(--bg)!important}
+
+/* menu */
+.brand-ai,.nav-item span{color:var(--muted)!important}
+.nav-item span{display:none!important}
+.nav-item,.new-chat{font-size:14px!important;color:var(--text)!important}
+.new-chat,.nav-item.active{background:var(--panel2)!important;border-color:var(--line)!important}
