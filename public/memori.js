@@ -9,7 +9,7 @@ window.fetch=(url,opts)=>{
   const body=JSON.parse(opts.body);
   const last=body.messages.at(-1);
   const text=last.content.trim();
-  const save=text.match(/^(?:tolong\s+)?ingat(?:in|\s+ya)?[\s,:]+(?!(?:gak|ga|nggak|kah)\b)([\s\S]+)/i);
+  const save=text.match(/^(?:tolong\s+)?ing[ae]t(?:in|\s+ya)?[\s,:]+(?!(?:gak|ga|nggak|kah)\b)([\s\S]+)/i);
   if(/^lupa(?:in|kan)\s+semua/i.test(text)){store([]);toast("Memori dihapus")}
   else if(save&&!text.endsWith("?")){store([...load(),save[1].slice(0,200)]);toast("Diingat")}
   const memory=load();
