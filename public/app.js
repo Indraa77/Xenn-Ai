@@ -71,3 +71,11 @@ messagesEl.addEventListener("click",e=>{const b=e.target.closest(".copy-code");i
     x=null;
   },{passive:true});
 })();
+// Pencet di luar menu buat nutup
+document.addEventListener("click",e=>{
+  const side=$("#sidebar");
+  if(!side.classList.contains("open")||side.contains(e.target)||e.target.closest("#menuBtn"))return;
+  e.preventDefault();
+  e.stopPropagation();
+  side.classList.remove("open");
+},true);
