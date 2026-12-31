@@ -41,15 +41,29 @@ function goMode(mode,x=40,y=40){
  target=mode;
  const el=wave=document.createElement("div");
  el.style.cssText=`position:fixed;inset:0;z-index:50;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;background:${COLORS[mode]}`;
- el.innerHTML=`<div style="font-size:64px">${PAGES[mode].icon}&#xFE0E;</div><div style="font:800 22px Manrope,sans-serif">${modeNames[mode]}</div>`;
+ el.innerHTML=`<div style="font-size:64px;line-height:1">${PAGES[mode].icon}&#xFE0E;</div><div style="font:800 22px system-ui,sans-serif">${modeNames[mode]}</div>`;
  document.body.append(el);
- [...el.children].forEach((c,i)=>c.animate([{opacity:0,transform:"translateY(24px) scale(.6)"},{opacity:1,transform:"none"}],{duration:350,delay:180+i*80,fill:"both",easing:"cubic-bezier(.2,1.5,.4,1)"}));
- el.animate([{clipPath:`circle(0 at ${x}px ${y}px)`},{clipPath:`circle(150% at ${x}px ${y}px)`}],{duration:420,easing:"ease-in-out",fill:"both"}).onfinish=()=>setTimeout(()=>{
-  if(wave!==el)return;
-  swap();
-  [...$("#welcome").children].forEach((c,i)=>c.animate([{opacity:0,translate:"0 22px"},{opacity:1,translate:"0 0"}],{duration:450,delay:100+i*80,fill:"backwards",easing:"ease-out"}));
-  el.animate([{opacity:1},{opacity:0}],{duration:350,fill:"both"}).onfinish=()=>{el.remove();if(wave===el)wave=null};
- },300);
+ const [logo,label]=el.children;
+ el.animate([{clipPath:`circle(0 at ${x}px ${y}px)`},{clipPath:`circle(150% at ${x}px ${y}px)`}],{duration:420,easing:"ease-in-out",fill:"both"}).onfinish=()=>{
+  // logo muter
+  logo.animate([{transform:"rotate(0) scale(1)"},{transform:"rotate(720deg) scale(1.3)"}],{duration:750,easing:"cubic-bezier(.5,0,.3,1)",fill:"forwards"}).onfinish=()=>{
+   if(wave!==el)return;
+   swap();
+   const from=logo.getBoundingClientRect();
+   logo.style.visibility="hidden";label.style.visibility="hidden";
+   el.animate([{opacity:1},{opacity:0}],{duration:450,fill:"both"}).onfinish=()=>{el.remove();if(wave===el)wave=null};
+   // nyebar jadi tulisan di UI
+   [...document.querySelectorAll(".welcome h1,.welcome>p,.suggestion b,#prompt,#menuBtn,#themeToggle")].filter(t=>t.offsetParent).forEach((t,i)=>{
+    const to=t.getBoundingClientRect(),dot=document.createElement("div");
+    dot.textContent=PAGES[mode].icon;
+    dot.style.cssText=`position:fixed;left:${from.left+from.width/2}px;top:${from.top+from.height/2}px;z-index:51;pointer-events:none;font-size:30px;color:${COLORS[mode]}`;
+    document.body.append(dot);
+    const dx=to.left+Math.min(to.width/2,60)-from.left-from.width/2,dy=to.top+to.height/2-from.top-from.height/2;
+    dot.animate([{transform:"translate(-50%,-50%)",opacity:1},{transform:`translate(calc(${dx}px - 50%),calc(${dy}px - 50%)) rotate(360deg) scale(.4)`,opacity:.2}],{duration:550,delay:i*50,easing:"ease-in-out",fill:"both"}).onfinish=()=>dot.remove();
+    t.animate([{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0)"}],{duration:350,delay:420+i*50,fill:"backwards"});
+   });
+  };
+ };
 }
 document.querySelectorAll(".nav-item").forEach(b=>b.onclick=e=>{const m=b.dataset.mode;if(m!==state.mode)history.pushState(null,"","#"+m);goMode(m,e.clientX||40,e.clientY||40)});
 addEventListener("popstate",()=>goMode(location.hash.slice(1)||"general"));
