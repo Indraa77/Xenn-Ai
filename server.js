@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import chatHandler from "./api/chat.js";
+import imageHandler from "./api/image.js";
 
 dotenv.config();
 
@@ -22,6 +23,7 @@ app.get("/api/status", (_req, res) => {
 
 // API Chat XennAI (logika sama dengan di Vercel)
 app.post("/api/chat", chatHandler);
+app.post("/api/image", imageHandler);
 
 // Jalankan server
 const port = Number(process.env.PORT || 3000);
