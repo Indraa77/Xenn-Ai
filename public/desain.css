@@ -32,3 +32,9 @@ body{color:var(--text)}
 .brand-ai{color:var(--muted)!important}
 .nav-item,.new-chat{font-size:15px!important;color:var(--text)!important}
 .new-chat,.nav-item.active{background:var(--panel2)!important;border-color:var(--line)!important}
+/* layar pas, yang bisa di-scroll cuma isi chat */
+html,body{height:100%!important;min-height:0!important;overflow:hidden!important;overscroll-behavior:none}
+.app-shell{height:100dvh!important;min-height:0!important;overflow:hidden!important}
+.main{height:100dvh!important;min-height:0!important;overflow:hidden!important}
+.topbar,.composer-wrap{flex:0 0 auto!important}
+.conversation{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain}
