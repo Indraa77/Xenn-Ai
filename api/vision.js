@@ -3,16 +3,15 @@ export const config = { maxDuration: 60 };
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   const { image, question } = req.body ?? {};
-  if (!process.env.GROQ_API_KEY) return res.status(503).json({ error: "GROQ_API_KEY belum dipasang." });
+  if (!process.env.BW_API_KEY) return res.status(503).json({ error: "BW_API_KEY belum dipasang." });
   if (!String(image).startsWith("data:image/")) return res.status(400).json({ error: "Fotonya nggak kebaca." });
 
   try {
-    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    const r = await fetch("https://router.bangunweb.com/v1/chat/completions", {
       method: "POST",
-      headers: { Authorization: `Bearer ${process.env.GROQ_API_KEY}`, "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${process.env.BW_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: process.env.GROQ_VISION_MODEL || "qwen/qwen3.8-27b",
-        reasoning_format: "hidden",
+        model: process.env.BW_MODEL || "gpt-6.2-sol",
         messages: [
           { role: "system", content: "Jawab dalam bahasa pengguna, santai dan singkat." },
           { role: "user", content: [
